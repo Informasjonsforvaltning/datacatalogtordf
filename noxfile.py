@@ -87,11 +87,11 @@ def xdoctest(session: Session) -> None:
     session.run("python", "-m", "xdoctest", package, *args)
 
 
-@session(python=["3.12"])
+@session(python=["3.13"])
 def docs(session: Session) -> None:
     """Build the documentation."""
-    session.run("poetry", "install", "--no-dev", external=True)
-    session.install("sphinx", "sphinx_autodoc_typehints")
+    session.install(".")
+    session.install("sphinx", "sphinx-autodoc-typehints")
     session.run("sphinx-build", "docs", "docs/_build")
 
 
